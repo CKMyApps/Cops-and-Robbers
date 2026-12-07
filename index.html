@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101c16"><title>Cops and Robbers</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="Cops and Robbers">
+  <meta name="apple-mobile-web-app-title" content="Cops and Robbers">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="msapplication-TileColor" content="#10121c">
+  <meta name="msapplication-TileImage" content="icons/tile-150.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-open"><div class="shell">
+<header>
+  <div class="brand"><img src="ckmyapps-logo.png" width="52" height="52" alt=""><span>CKMyApps</span></div>
+  <nav>
+    <button id="openSettings" class="utility" aria-haspopup="dialog" aria-controls="preferences" data-text="settings">Ρυθμίσεις</button>
+    <button id="help" class="utility" aria-haspopup="dialog" aria-controls="manual" data-text="help">Οδηγίες</button>
+  </nav>
+</header>
+<main>
+<section id="menu">
+  <div class="intro">
+    <div class="title-screen">
+      <img class="menu-scene" src="menu-scene.webp" width="1500" height="530" alt="" fetchpriority="high">
+      <h1>Cops and Robbers</h1>
+    </div>
+    <div class="settings">
+      <fieldset><legend data-text="side">Η πλευρά σου</legend>
+        <div class="switch" id="roles">
+          <button data-value="robber" aria-pressed="true"><i class="pip red"></i><span data-text="robber">Ληστές</span></button>
+          <button data-value="cop" aria-pressed="false"><i class="pip blue"></i><span data-text="cop">Αστυνομία</span></button>
+        </div>
+      </fieldset>
+      <fieldset><legend><label for="speed" data-text="pace">Ρυθμός</label><output id="speedText" for="speed">3 / 10</output></legend>
+        <input id="speed" type="range" min="1" max="10" value="3">
+      </fieldset>
+      <button class="primary" id="start"><span aria-hidden="true">▶︎</span> <span data-text="start">Ξεκίνα την καταδίωξη</span></button>
+    </div>
+  </div>
+</section>
+<section id="play" hidden>
+  <div class="playtop"><h2 id="phase"></h2><button class="utility" id="pause" data-text="pause">Παύση</button></div>
+  <div class="arena">
+    <div class="mapframe">
+      <canvas id="board" tabindex="-1" width="640" height="624" role="img" data-aria="mapLabel"></canvas>
+      <div class="mapoverlay" id="overlay" hidden><div class="card">
+        <span id="outcomeIcon" aria-hidden="true"></span><h2 id="outcomeTitle"></h2><p id="outcomeText"></p>
+        <button class="primary" id="again"></button><button class="utility" id="back" data-text="menu">Κεντρικό μενού</button>
+      </div></div>
+    </div>
+    <aside>
+      <div class="readout"><span><span data-text="distance">Απόσταση (m)</span> <b id="turns">0</b></span><span><span data-text="pace">Ρυθμός</span> <b id="displaySpeed">3</b></span></div>
+      <p id="brief"></p><p class="address"><span data-text="position">Θέση σου</span> <strong id="address"></strong></p>
+      <div id="turnbox"><b id="turnlabel"></b><div class="meter"><i></i></div></div>
+      <div id="controls" class="dpad" role="group" data-aria="driveControls">
+        <button type="button" data-steer="north" data-aria="north" aria-keyshortcuts="ArrowUp W"><span aria-hidden="true">↑</span><small aria-hidden="true">W</small></button>
+        <button type="button" data-steer="west" data-aria="west" aria-keyshortcuts="ArrowLeft A"><span aria-hidden="true">←</span><small aria-hidden="true">A</small></button>
+        <button type="button" data-steer="stop" data-aria="stop" aria-keyshortcuts="Space"><span aria-hidden="true">■</span></button>
+        <button type="button" data-steer="east" data-aria="east" aria-keyshortcuts="ArrowRight D"><span aria-hidden="true">→</span><small aria-hidden="true">D</small></button>
+        <button type="button" data-steer="south" data-aria="south" aria-keyshortcuts="ArrowDown S"><span aria-hidden="true">↓</span><small aria-hidden="true">S</small></button>
+      </div>
+      <p class="pad-hint" data-text="controlHint">Κράτα ένα βέλος για κίνηση. Άφησέ το για στάση.</p>
+    </aside>
+  </div>
+</section>
+</main></div>
+<dialog id="preferences" aria-labelledby="prefsTitle">
+  <div class="pref-head"><h2 id="prefsTitle" data-text="settings">Ρυθμίσεις</h2>
+    <form method="dialog"><button class="utility" data-text="close" autofocus>Κλείσιμο</button></form>
+  </div>
+  <label class="pref-row language-row" for="language"><span data-text="language">Γλώσσα</span>
+    <select id="language"><option value="el" lang="el">Ελληνικά</option><option value="en" lang="en">English</option></select>
+  </label>
+  <div class="audio-prefs">
+    <label class="pref-row" for="musicSwitch"><span data-text="music">Μουσική</span>
+      <span class="slider-toggle"><input id="musicSwitch" type="checkbox" role="switch"><span aria-hidden="true" class="toggle-track"></span></span>
+    </label>
+    <label class="pref-row" for="soundSwitch"><span data-text="effects">Ηχητικά εφέ</span>
+      <span class="slider-toggle"><input id="soundSwitch" type="checkbox" role="switch"><span aria-hidden="true" class="toggle-track"></span></span>
+    </label>
+    <p id="audioStatus" role="status" hidden data-text="audioUnavailable"></p>
+  </div>
+  <a class="donate-link" href="https://www.paypal.com/donate/?hosted_button_id=UR3QDVNHJ22GA" target="_blank" rel="noopener noreferrer">Donate <span>PayPal ↗</span></a>
+  <section class="credits" aria-labelledby="creditsTitle">
+    <h3 id="creditsTitle" lang="en">Credits</h3><p lang="en">Created by Christos A. Kazantzoglou</p>
+    <a href="https://ckmyapps.substack.com/" target="_blank" rel="noopener noreferrer">CK My Apps ↗</a>
+    <p class="source-note" data-text="inspiration"></p>
+  </section>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <form method="dialog"><button class="utility close" data-text="close">Κλείσιμο</button></form>
+  <h2 id="manualTitle" data-text="manualTitle">Πώς παίζεται</h2>
+  <p data-text="manualGoal"></p><p data-text="manualTurns"></p><p data-text="manualInput"></p>
+  <ul><li data-text="robberKeys"></li><li data-text="copKeys"></li></ul><p data-text="manualMap"></p>
+</dialog>
+<script src="manhattan.js"></script><script src="engine.js"></script><script src="art.js"></script>
+<script src="i18n.js"></script><script src="sound.js"></script><script src="drive-input.js"></script><script src="game.js"></script>
+</body></html>

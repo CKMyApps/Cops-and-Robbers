@@ -2,7 +2,7 @@
 'use strict';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = "ckmyapps-pwa-cops-and-robbers-" + SCOPE.pathname + ':';
-const CACHE = CACHE_PREFIX + "v1-6e68f1f29bdf";
+const CACHE = CACHE_PREFIX + "v2-6e68f1f29bdf";
 const SHELL = new URL('index.html', SCOPE).href;
 const STATIC = new Set(["index.html","manifest.webmanifest","favicon.ico","icons/favicon-32.png","icons/apple-touch-152.png","icons/apple-touch-167.png","icons/apple-touch-180.png","icons/app-192.png","icons/app-512.png","icons/maskable-512.png","style.css","ckmyapps-logo.png","menu-scene.webp","manhattan.js","engine.js","art.js","i18n.js","sound.js","drive-input.js","game.js"].map(p => new URL(p, SCOPE).href));
 self.addEventListener('install', event => {
